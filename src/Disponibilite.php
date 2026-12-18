@@ -29,12 +29,27 @@ class Disponibilite{
     }
 
     // R4 : retourne null si OK, sinon le message d'erreur. */
-    public static function verifier(PDO $pdo, int $couverts, string $dateDebut, string $dateFin): ?string{
+        public static function verifier(PDO $pdo, int $couverts, string $dateDebut, string $dateFin): ?string{
+        $fin = DateTimeImmutable::createFromFormat('!Y-m-d', $dateFin);
+
+        for ($jour = DateTimeImmutable::createFromFormat('!Y-m-d', $dateDebut); $jour <= $fin; $jour = $jour->modify('+1 day')) {
+            $date = $jour->format('Y-m-d');
+            if (self::couvertsReserves($pdo, $date) + $couverts > self::CAPACITE_JOUR) {
+                return "R4 : il ne reste pas assez de places le $date.";
+            }
+        }
+
         return null;
     }
 
-    // Couverts déjà réservés (réservations confirmées) un jour donné. */
+    // Couverts déjà réservés (réservations confirmées) un jour donné.
     private static function couvertsReserves(PDO $pdo, string $jour): int{
-        return 0;
+        $requete = $pdo->prepare(
+            "SELECT COALESCE(SUM(couverts), 0) FROM reservations
+             WHERE statut = 'confirmee' AND date_debut <= ? AND date_fin >= ?"
+        );
+        $requete->execute([$jour, $jour]);
+
+        return (int) $requete->fetchColumn();
     }
 }

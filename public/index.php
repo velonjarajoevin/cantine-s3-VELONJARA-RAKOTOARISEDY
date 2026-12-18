@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\Disponibilite;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -140,26 +141,20 @@ Flight::route('POST /reserver', static function () use ($lireChamp, $lireDate, $
         return;
     }
 
-    // R3 : il faut au moins deux jours pour préparer la commande.
-    if ($dateDebut < $dateDuJour->modify('+2 days')) {
-        $afficherAccueil('R3 : la réservation doit commencer au moins deux jours après la date du jour.', 'erreur', $saisie, $dateJour);
+    // R3 : délai de préparation (voir src/Disponibilite.php).
+    $erreur = Disponibilite::delai($saisie['date_debut'], $dateJour);
+    if ($erreur !== null) {
+        $afficherAccueil($erreur, 'erreur', $saisie, $dateJour);
         return;
     }
 
     $ecart = (int) $dateDuJour->diff($dateDebut)->days;
 
-    // R4 : vérifier chaque jour, en ignorant les réservations annulées.
-    $placesJour = $pdo->prepare(
-        "SELECT COALESCE(SUM(couverts), 0) FROM reservations
-         WHERE statut = 'confirmee' AND date_debut <= ? AND date_fin >= ?"
-    );
-    for ($jour = $dateDebut; $jour <= $dateFin; $jour = $jour->modify('+1 day')) {
-        $date = $jour->format('Y-m-d');
-        $placesJour->execute([$date, $date]);
-        if ((int) $placesJour->fetchColumn() + $couverts > 120) {
-            $afficherAccueil('R4 : il ne reste pas assez de places le ' . $date . '.', 'erreur', $saisie, $dateJour);
-            return;
-        }
+    // R4 : disponibilité, réservations annulées ignorées (voir src/Disponibilite.php).
+    $erreur = Disponibilite::verifier($pdo, $couverts, $saisie['date_debut'], $saisie['date_fin']);
+    if ($erreur !== null) {
+        $afficherAccueil($erreur, 'erreur', $saisie, $dateJour);
+        return;
     }
 
     // R5, R6 et R7 : calcul séparé du prix pour garder l'ordre base → express → remise → arrondi.
