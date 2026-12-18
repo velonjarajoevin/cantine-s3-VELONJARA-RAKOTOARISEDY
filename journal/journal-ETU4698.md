@@ -13,7 +13,8 @@
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
 | 2026-12-18 13:39 | Clone depot | 2229ee9 |  |  |
-| 2026-12-18  | T3 : R3 (délai) et R4 (disponibilité) dans src/Disponibilite.php (essai avec bin/essai-b.php) | N1-15 à N1-24 par script bin/essai-b.php |  |  |
+| 2026-12-18 15:18 | T3 : R3 (délai) et R4 (disponibilité) dans src/Disponibilite.php (essai avec bin/essai-b.php) | 01ba268 | N1-15 à N1-24 par script bin/essai-b.php | À faire : mon binôme teste sur la page |
+| 2026-12-18  |  |  |  |  |
 
 ## Difficultés rencontrées
 
@@ -21,4 +22,4 @@
 
 ## Apprentissages
 
-J'ai compris l'ordre de calcul : base, majoration, remise, puis arrondi. Si on arrondit avant la remise, le montant final change. J'ai aussi compris que le travail en binôme sert surtout à tester le code de l'autre : mes erreurs, c'est Tahina qui les a trouvées.
+- 
