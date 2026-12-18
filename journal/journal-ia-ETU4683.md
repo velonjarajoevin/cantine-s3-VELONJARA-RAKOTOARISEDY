@@ -7,11 +7,12 @@
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | 2026-12-18 | Codex | Rendre l'accueil Flight accessible sans base SQLite et afficher les menus/réservations lorsque la base existe. | **Gardée et adaptée** aux chemins et à la vue du projet. La route utilise [Database::connexion()](../src/Database.php) quand [data/cantine.db](../data/cantine.db) existe et affiche une page vide sinon. | GET `/` : HTTP 200 ; l'accueil affiche les 2 menus et les 10 réservations de démonstration. | [74be710](https://github.com/velonjarajoevin/cantine-s3-VELONJARA-RAKOTOARISEDY/commit/74be7107a7ebe5ba782d73aed9cc4227f1872e3c) |
-| 2 | 2026-12-18 | Codex | Mettre en œuvre les niveaux 1 et 2 de [ENONCE.md](../ENONCE.md) : validation et disponibilité R1–R4, prix R5–R7, annulation R8, et documenter les changements. | **Gardée et ajustée** : validations dans l'ordre, requêtes préparées, calcul du prix séparé, annulation par mise à jour du statut sans supprimer la ligne. | `php -l` et `git diff --check` ; HTTP sur copie temporaire : N1-11, N1-19, N2-09 (467 800 Ar), N2-14 (remboursement 202 500 Ar). Les autres cas restent à vérifier. | Non commité |
-| 3 | 2026-12-18 | Codex | Vérifier les tâches indépendantes R3–R8 et corriger le fonctionnement R4. | Réponse gardée : les règles étaient déjà présentes ; correction de la casse de la constante de capacité, attendue en majuscules dans le contrôle R4. | Lecture du code uniquement ; essais à faire après la correction. | Non commité |
+| 1 | 2026-12-18 | Codex | Faire fonctionner l'accueil avec SQLite. | Gardée. L'accueil lit la base si elle existe. | GET `/` : 2 menus et 10 réservations affichés. | [74be710](https://github.com/velonjarajoevin/cantine-s3-VELONJARA-RAKOTOARISEDY/commit/74be7107a7ebe5ba782d73aed9cc4227f1872e3c) |
+| 2 | 2026-12-18 | Codex | Ajouter R1–R8. | Gardée et adaptée. Prix et annulation sont intégrés. | N1-11, N1-19, N2-09 et N2-14 vérifiés. Autres cas à faire. | [f3fac2c](https://github.com/velonjarajoevin/cantine-s3-VELONJARA-RAKOTOARISEDY/commit/f3fac2c9fbfe3bdb5d4821ea31bf6eed2ddf0269) |
+| 3 | 2026-12-18 | Codex | Corriger la capacité R4. | Gardée. La constante a été corrigée. | Pas de test après ce changement. | [89e7213](https://github.com/velonjarajoevin/cantine-s3-VELONJARA-RAKOTOARISEDY/commit/89e721339626ef093b7a43ac167bf2d2450a3c4e) |
+| 4 | 2026-12-18 | Codex | Compléter les journaux avec todo0, todo1, todo2, todo4, todo5 et todo6. | Journaux mis à jour avec les commits disponibles. | Les fichiers todo cités sont absents du dossier indiqué. À fournir pour compléter. | [f92fcb5](https://github.com/velonjarajoevin/cantine-s3-VELONJARA-RAKOTOARISEDY/commit/f92fcb5d5925395f68149c7ae6f68b759e0f4998) |
 
 ## Bilan
 
-- Les résultats de l'IA ont été vérifiés sur quelques cas de l'énoncé ; ils ne remplacent pas le passage de tous les jeux d'essai.
-- Je dois pouvoir expliquer l'ordre R1 → R2 → R3 → R4 et le calcul base → majoration → remise → arrondi.
+- Quelques cas sont vérifiés. Les autres restent à faire.
+- Je dois expliquer les contrôles et le calcul du prix.
