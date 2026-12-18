@@ -8,7 +8,7 @@ use DateTimeImmutable;
 use PDO;
 
 class Disponibilite{
-    public const capacite_jour = 120;
+    public const CAPACITE_JOUR = 120;
 
     // R3 : retourne null si OK, sinon le message d'erreur.
     public static function delai(string $dateDebut, string $dateJour): ?string{
