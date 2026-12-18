@@ -15,7 +15,7 @@
 | 2026-12-18 13:39 | Clone depot | 2229ee9 |  |  |
 | 2026-12-18 15:18 | T3 : R3 (délai) et R4 (disponibilité) dans src/Disponibilite.php (essai avec bin/essai-b.php) | 01ba268 | N1-15 à N1-24 par script bin/essai-b.php | À faire : mon binôme teste sur la page |
 | 2026-12-18 15:55 | T3 : R3 et R4 dans src/Disponibilite.php, branchées dans POST /reserver | bcfd831 | N1-15 à N1-24, ceux réellement passés |  |
-| 2026-12-18  | T4 : jeux d'essai du niveau 1 et correction de la constante CAPACITE_JOUR |  | N1-01 à N1-24 : 24 OK sur 24 (R1 : N1-01 à N1-09 ; R2 : N1-10 à N1-14 ; R3 : N1-15 à N1-17 ; R4 : N1-18 à N1-24) | B a relu le code de A (R1, R2 dans public/index.php) : conforme à l'énoncé. Remarque : la validation des couverts accepte seulement les chiffres ([0-9]+), ce qui refuse bien « abc » et « 12,5 ». |
+| 2026-12-18 14:14 | T4 : jeux d'essai du niveau 1 et correction de la constante CAPACITE_JOUR | ea6d72a | N1-01 à N1-24 : 24 OK sur 24 (R1 : N1-01 à N1-09 ; R2 : N1-10 à N1-14 ; R3 : N1-15 à N1-17 ; R4 : N1-18 à N1-24) | B a relu le code de A (R1, R2 dans public/index.php) : conforme à l'énoncé. Remarque : la validation des couverts accepte seulement les chiffres ([0-9]+), ce qui refuse bien « abc » et « 12,5 ». |
 
 ## Difficultés rencontrées
 
