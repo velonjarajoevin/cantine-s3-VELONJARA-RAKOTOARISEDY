@@ -3,8 +3,13 @@
 - **Nom et prénom** : VELONJARA Mohadjy Joevin
 - **Numéro d'étudiant** : ETU4683
 - **Rôle dans le binôme** : A
+<<<<<<< HEAD
 - **Dépôt** : https://github.com/velonjarajoevin/cantine-s3-VELONJARA-RAKOTOARISEDY
 - **Binôme** : RAKOTOARISEDY Elisoa Andrea (ETU4698)
+=======
+- **Dépôt** : https://github.com/velonjarajoevin/cantine-s3-VELONJARA-RAKOTOARISEDY.git
+- **Binôme** :RAKOTOARISEDY Elisoa Andrea (ETU4698)
+>>>>>>> 01ba268b34f2f8eaffc5ef71125c3289c760624e
 
 ## Journal des tâches
 
