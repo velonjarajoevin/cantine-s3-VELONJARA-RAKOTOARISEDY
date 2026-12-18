@@ -7,7 +7,7 @@
 | Étudiant A | VELONJARA Mohadjy Joevin | ETU4683 | velonjarajoevin |
 | Étudiant B | RAKOTOARISEDY Elisoa Andrea | ETU4698 | Elisoa-Rakotoarisedy |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/velonjarajoevin/cantine-s3-VELONJARA-RAKOTOARISEDY
 
 ---
 
@@ -80,7 +80,7 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ## Nos décisions
 
-(Écrivez ici les choix du binôme : où se trouve chaque règle, pourquoi, les difficultés.)
+Les règles de réservation sont contrôlées dans la route `POST /reserver`, dans l'ordre R1, R2, R3 puis R4. Le calcul du prix est séparé dans une fonction pour garder l'ordre base, majoration, remise et arrondi. L'annulation met à jour la réservation existante : elle ne la supprime pas.
 
 ---
 
@@ -88,12 +88,12 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les contrôles du navigateur peuvent être contournés et les champs sont du texte libre pour les essais. Il faut donc refaire les vérifications en PHP avant d'enregistrer.
+2. R4 additionne seulement les réservations dont le statut est `confirmee` et dont la période contient le jour vérifié. Si les annulations étaient comptées, la page pourrait refuser une réservation alors que des places sont disponibles.
+3. L'ordre fixe permet d'afficher un seul message prévisible. Par exemple, si le nom est vide et les dates invalides, R1 s'affiche en premier.
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. Les Ariary sont conservés en entiers pour éviter les imprécisions des nombres à virgule. En PHP, `0.1 + 0.2 == 0.3` renvoie `false`, car ces valeurs ne sont pas représentées exactement en binaire.
+2. Garder la ligne conserve l'historique de la réservation, son montant d'origine, sa date d'annulation et le remboursement. La supprimer ferait aussi perdre ces informations pour le suivi et les vérifications.
+3. Une date passée en paramètre rend les essais reproductibles, quel que soit le jour où le serveur tourne. Elle permet aussi de vérifier facilement les limites de délai et de remboursement.

@@ -2,6 +2,7 @@
 -- Tous les montants sont des entiers, en Ariary.
 -- Toutes les dates sont au format texte AAAA-MM-JJ.
 
+
 CREATE TABLE menus (
     code    TEXT PRIMARY KEY,
     libelle TEXT NOT NULL,
